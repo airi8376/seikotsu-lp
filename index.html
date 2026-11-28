@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ひかり整骨院 | 痛みのない毎日へ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue: #2a6496;
+      --light-blue: #5b9bd5;
+      --sky: #e8f4fd;
+      --white: #fff;
+      --text: #333;
+      --gray: #666;
+      --light: #f7fafd;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* ナビ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--blue); }
+
+    .nav-tel {
+      font-size: 1.1rem;
+      color: var(--blue);
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    /* ヒーロー */
+    .hero {
+      padding-top: 72px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--sky) 0%, #d0e8f8 60%, #b8d8f0 100%);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.6;
+      color: var(--blue);
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      line-height: 2.2;
+      color: var(--gray);
+      margin-bottom: 48px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #1a4a70;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(42,100,150,0.3);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 16px 40px;
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .hero-visual {
+      background: linear-gradient(135deg, #fff, var(--sky));
+      border-radius: 20px;
+      height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      box-shadow: 0 20px 60px rgba(42,100,150,0.12);
+    }
+
+    /* お悩み */
+    .symptoms {
+      padding: 100px 40px;
+      background: var(--light);
+    }
+
+    .symptoms-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title .en {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--light-blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      color: var(--blue);
+    }
+
+    .symptoms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .symptom-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .symptom-card:hover { transform: translateY(-4px); }
+
+    .symptom-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .symptom-card h3 {
+      font-size: 1rem;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .symptom-card p {
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* 特徴 */
+    .features {
+      padding: 100px 40px;
+    }
+
+    .features-inner { max-width: 1100px; margin: 0 auto; }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .feature-num {
+      width: 56px;
+      height: 56px;
+      background: var(--sky);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 1.1rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .feature-text h3 {
+      font-size: 1.05rem;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .feature-text p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+
+    /* 施術の流れ */
+    .flow {
+      padding: 100px 40px;
+      background: var(--blue);
+    }
+
+    .flow-inner { max-width: 900px; margin: 0 auto; }
+
+    .flow .section-title .en { color: rgba(255,255,255,0.5); }
+    .flow .section-title h2 { color: #fff; }
+
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .flow-step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .step-content p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.9;
+    }
+
+    /* アクセス */
+    .access {
+      padding: 100px 40px;
+      background: var(--light);
+    }
+
+    .access-inner { max-width: 1000px; margin: 0 auto; }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 64px;
+    }
+
+    .access-info dt {
+      font-size: 0.75rem;
+      color: var(--light-blue);
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+      margin-top: 20px;
+    }
+
+    .access-info dd {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .map-box {
+      background: linear-gradient(135deg, #b8d8f0, #7ab8e0);
+      border-radius: 12px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--gray);
+      line-height: 2;
+      margin-bottom: 48px;
+    }
+
+    .cta-tel {
+      font-size: 2rem;
+      color: var(--blue);
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      margin-bottom: 32px;
+    }
+
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 40px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { height: 240px; }
+      .symptoms-grid { grid-template-columns: 1fr; }
+      .features-list { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">🩺</div>
+      <span class="logo-text">ひかり整骨院</span>
+    </div>
+    <ul>
+      <li><a href="#symptoms">お悩み</a></li>
+      <li><a href="#features">当院の特徴</a></li>
+      <li><a href="#flow">施術の流れ</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+    <span class="nav-tel">📞 000-000-0000</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">初診・保険診療OK</span>
+        <h1>その痛み、<br>一緒に解決しましょう。</h1>
+        <p>腰痛・肩こり・スポーツ障害など、<br>
+        身体の悩みを丁寧なカウンセリングと<br>
+        確かな施術でサポートします。</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary">WEB予約はこちら</a>
+          <a href="#symptoms" class="btn-secondary">お悩みを見る</a>
+        </div>
+      </div>
+      <div class="hero-visual">🦴</div>
+    </div>
+  </section>
+
+  <section class="symptoms" id="symptoms">
+    <div class="symptoms-inner">
+      <div class="section-title">
+        <p class="en">SYMPTOMS</p>
+        <h2>こんなお悩みはありませんか？</h2>
+      </div>
+      <div class="symptoms-grid">
+        <div class="symptom-card">
+          <div class="symptom-icon">😣</div>
+          <h3>腰・背中の痛み</h3>
+          <p>デスクワークや立ち仕事による慢性的な腰痛・背中の張りに対応します。</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">😩</div>
+          <h3>肩こり・首のこり</h3>
+          <p>スマートフォンやPCの使いすぎによる肩・首のこりをほぐします。</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">🦵</div>
+          <h3>膝・関節の痛み</h3>
+          <p>歩行時の膝の痛みや、関節の違和感・腫れにも対応しています。</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">⚡</div>
+          <h3>スポーツ障害</h3>
+          <p>捻挫・打撲・肉離れなど、スポーツによるケガの回復をサポートします。</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">🤕</div>
+          <h3>交通事故後の痛み</h3>
+          <p>むち打ち症など、交通事故後の痛みには保険が適用できます。</p>
+        </div>
+        <div class="symptom-card">
+          <div class="symptom-icon">💤</div>
+          <h3>慢性的な疲労感</h3>
+          <p>なんとなく身体が重い、疲れが取れないという方もご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="features-inner">
+      <div class="section-title">
+        <p class="en">FEATURES</p>
+        <h2>ひかり整骨院が選ばれる理由</h2>
+      </div>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-num">01</div>
+          <div class="feature-text">
+            <h3>丁寧なカウンセリング</h3>
+            <p>初診時は必ず問診・検査を実施。痛みの原因を根本から探り、最適な施術プランをご提案します。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">02</div>
+          <div class="feature-text">
+            <h3>国家資格保持の施術者</h3>
+            <p>柔道整復師・鍼灸師の国家資格を持つスタッフが施術を担当。安心してお任せください。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">03</div>
+          <div class="feature-text">
+            <h3>保険診療に対応</h3>
+            <p>健康保険・自賠責保険・労災保険に対応しています。費用面もお気軽にご相談ください。</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">04</div>
+          <div class="feature-text">
+            <h3>再発予防までサポート</h3>
+            <p>施術だけでなく、日常生活での姿勢改善・ストレッチ指導まで行い、再発を防ぎます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="flow">
+    <div class="flow-inner">
+      <div class="section-title">
+        <p class="en">FLOW</p>
+        <h2>施術の流れ</h2>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>ご予約・来院</h3>
+            <p>お電話またはWEB予約フォームからご予約ください。当日予約もお気軽にどうぞ。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>問診・カウンセリング</h3>
+            <p>症状・生活習慣・お悩みについて丁寧にヒアリングします。初診は約15分かけてお話を伺います。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>検査・原因の特定</h3>
+            <p>姿勢・可動域・筋力などを検査し、痛みの根本原因を特定します。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>施術</h3>
+            <p>原因に合わせた最適な施術を実施します。初回は30〜45分程度が目安です。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>アフターケア・次回ご案内</h3>
+            <p>自宅でできるセルフケアをお伝えし、次回の施術プランをご提案します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <div class="access-inner">
+      <div class="section-title">
+        <p class="en">ACCESS</p>
+        <h2>アクセス</h2>
+      </div>
+      <div class="access-grid">
+        <dl class="access-info">
+          <dt>院名</dt>
+          <dd>ひかり整骨院</dd>
+          <dt>住所</dt>
+          <dd>〒000-0000<br>○○県○○市○○町3-1-5</dd>
+          <dt>電話</dt>
+          <dd>000-000-0000</dd>
+          <dt>診療時間</dt>
+          <dd>平日 9:00〜20:00<br>土曜 9:00〜18:00<br>日祝 9:00〜13:00</dd>
+          <dt>定休日</dt>
+          <dd>なし（年中無休）</dd>
+        </dl>
+        <div class="map-box">🗺 MAP</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>「どんな症状でも診てもらえるの？」「保険は使える？」<br>
+    些細なことでもお気軽にお電話ください。</p>
+    <p class="cta-tel">📞 000-000-0000</p>
+    <a href="#" class="btn-primary">WEB予約はこちら</a>
+  </section>
+
+  <footer>
+    <p>© 2026 ひかり整骨院. All Rights Reserved.</p>
+    <p style="margin-top:8px; font-size:0.65rem;">Designed by Sui Design Studio</p>
+  </footer>
+
+</body>
+</html>
